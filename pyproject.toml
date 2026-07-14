@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vijay-voice-assistant"
+version = "1.0.0"
+description = "VIJAV — desktop voice assistant with wake word, STT, TTS, and 30+ capabilities"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "CODA Project", email = "coda@example.com"},
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+voice = [
+    "sounddevice>=0.4",
+    "whisper>=1.0; sys_platform == 'win32'",
+    "edge-tts>=6.0",
+    "pyttsx3>=2.90",
+    "transformers>=4.0",
+    "torch>=2.0",
+]
+full = [
+    "psutil>=5.8",
+    "cryptography>=3.4",
+    "Pillow>=9.0",
+    "wikipedia-api>=0.5",
+    "requests>=2.28",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/vijay-voice-assistant"
+Repository = "https://github.com/example/vijay-voice-assistant.git"
+
+[tool.setuptools.packages.find]
+where = ["src"]
